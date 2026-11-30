@@ -1,5 +1,6 @@
 using System.Numerics;
 using Hexa.NET.ImGui;
+using System.Reflection;
 
 namespace Autumn.GUI.Dialogs;
 
@@ -7,6 +8,25 @@ internal class AboutDialog
 {
     private bool _isOpened = false;
     public bool IsOpen => _isOpened;
+
+    private static readonly string s_version;
+
+    static AboutDialog()
+    {
+        /*
+         * InformationalVersion can contain a commit hash if built inside a git repository.
+         * The syntax for these are: Version+CommitHash
+         */
+
+        s_version = Assembly.GetEntryAssembly()?
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion ?? "unknown-dev";
+
+        int separatorIdx = s_version.IndexOf('+');
+        if (separatorIdx < 0) return; // No commit hash in the version string
+
+        s_version = s_version[0..(separatorIdx + 8)];
+    }
 
     public void Open() => _isOpened = true;
 
@@ -35,7 +55,9 @@ internal class AboutDialog
         )
             return;
 
-        ImGui.Text("Autumn: A 3DL stage editor. Beta version."u8);
+        
+
+        ImGui.Text($"Autumn: A 3DL stage editor. Version: {s_version}");
         ImGui.Text("Licensed under "u8);
         ImGuiWidgets.SameLineNoSpacing();
         ImGui.TextLinkOpenURL("GPL-3.0"u8, "https://www.gnu.org/licenses/gpl-3.0.html"u8);
