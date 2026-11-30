@@ -56,9 +56,9 @@ jobs:
     - name: Clean Debug Files
       run: rm Autumn/bin/Release/net10.0/${{ matrix.runtime }}/publish/*.pdb
 
-    - name: Create GLFW symlink
-      run: ln -s libglfw.so.3 Autumn/bin/Release/net10.0/${{ matrix.runtime }}/publish/libglfw.so
-      if: startsWith(matrix.runtime, 'linux')
+#    - name: Create GLFW symlink
+#      run: ln -s libglfw.so.3 Autumn/bin/Release/net10.0/${{ matrix.runtime }}/publish/libglfw.so
+#      if: startsWith(matrix.runtime, 'linux')
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
