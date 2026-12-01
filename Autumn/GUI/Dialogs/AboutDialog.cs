@@ -34,7 +34,11 @@ internal class AboutDialog
     {
         if (!_isOpened)
             return;
-
+        if (ImGui.IsKeyPressed(ImGuiKey.Escape)) 
+        {
+            _isOpened = false;
+            return;
+        }
         ImGui.OpenPopup("About");
 
         Vector2 dimensions = new(450, 0);

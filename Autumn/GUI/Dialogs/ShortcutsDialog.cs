@@ -29,6 +29,7 @@ internal class ShortcutsDialog(MainWindowContext window)
 
     }
     Dictionary<Command.CommandCategory, List<CommandID>> categories = new();
+    Vector2 _dimensions = new(450, 300);
     public void Render()
     {
         if (!_isOpened)
@@ -39,8 +40,7 @@ internal class ShortcutsDialog(MainWindowContext window)
 
         ImGui.OpenPopup("Autumn Shortcuts");
 
-        Vector2 dimensions = new(450, 300);
-        ImGui.SetNextWindowSize(dimensions, ImGuiCond.Always);
+        ImGui.SetNextWindowSize(_dimensions, ImGuiCond.Always);
 
         ImGui.SetNextWindowPos(
             ImGui.GetMainViewport().GetCenter(),
@@ -52,12 +52,12 @@ internal class ShortcutsDialog(MainWindowContext window)
             !ImGui.BeginPopupModal(
                 "Autumn Shortcuts",
                 ref _isOpened,
-                ImGuiWindowFlags.NoResize
-                    | ImGuiWindowFlags.NoMove
+                ImGuiWindowFlags.NoMove
                     | ImGuiWindowFlags.NoSavedSettings
             )
         )
             return;
+        _dimensions = ImGui.GetWindowSize();
         if (ImGui.BeginTabBar("ShortcutsTabs"))
         {
             foreach (Command.CommandCategory cat in categories.Keys)
