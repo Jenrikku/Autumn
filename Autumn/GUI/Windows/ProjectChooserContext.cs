@@ -78,7 +78,8 @@ internal class ProjectChooserContext : FileChooserWindowContext
             if (IsDisabled(dir.Name))
                 flags |= ImGuiSelectableFlags.Disabled;
 
-            string displayName = (IsDirRomFS[dir.Name] ? IconUtils.GEAR : IconUtils.FOLDER) + "  " + dir.Name;
+            string name = IsCurrentDirCaseInsensitive() ? dir.Name.ToLower() : dir.Name;
+            string displayName = (IsDirRomFS[name] ? IconUtils.GEAR : IconUtils.FOLDER) + "  " + dir.Name;
 
             if (ImGui.Selectable(displayName, false, flags))
             {
@@ -120,8 +121,9 @@ internal class ProjectChooserContext : FileChooserWindowContext
     protected override void OkButtonAction()
     {
         string path = Path.Join(CurrentDirectory, SelectedFile);
+        string name = IsCurrentDirCaseInsensitive() ? SelectedFile.ToLower() : SelectedFile;
 
-        if (IsDirRomFS[SelectedFile])
+        if (IsDirRomFS[name])
         {
             base.OkButtonAction();
             return;
