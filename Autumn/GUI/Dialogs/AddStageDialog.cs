@@ -119,9 +119,13 @@ internal class AddStageDialog
             {
                 _foundStages = _window.ContextHandler.FSHandler.OriginalFS.EnumerateStages().Where(t => t.Name.Contains(_name, StringComparison.InvariantCultureIgnoreCase)).ToList();
 
-                // Remove already opened stages:
+                // Remove already stages already in the project:
                 foreach (var stage in _window.ContextHandler.ProjectStages)
                     _foundStages.Remove(stage);
+
+                // Remove any opened stages that are not yet saved in the project:
+                foreach (Scene scene in _window.Scenes)
+                    _foundStages.Remove((scene.Stage.Name, scene.Stage.Scenario));
 
                 _foundStages.Sort();
                 _stageListNeedsRebuild = false;
